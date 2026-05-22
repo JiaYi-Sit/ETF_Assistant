@@ -496,38 +496,92 @@ class DomainRecommendation:
     plain_intro: str; suitable_for: str; return_source: str
     key_risks: str; common_mistake: str
     category_keywords: Tuple[str, ...]; risk_hint: str
+    sub_categories: Tuple[str, ...]
 
 
 DOMAIN_LIBRARY: Dict[str, DomainRecommendation] = {
-    "宽基核心": DomainRecommendation(
-        name="宽基核心", match_score=0, role="核心仓位",
-        plain_intro="先用一篮子代表性股票打底，不把胜负押在单一行业上。",
-        suitable_for="适合新手、长期配置、希望先把组合底座搭稳的投资者。",
+    "市场均衡型": DomainRecommendation(
+        name="市场均衡型", match_score=0, role="核心底仓",
+        plain_intro="用宽基指数获得市场整体收益，不把胜负押在单一行业上。",
+        suitable_for="适合不想押单一行业、希望先搭建组合底座的投资者。",
         return_source="主要来自市场整体增长、指数成分股盈利改善和估值修复。",
-        key_risks="市场整体下跌时也会回撤，不能理解成保本工具。",
-        common_mistake="只看短期涨幅排名，忽略宽基更适合长期、分批和纪律化持有。",
-        category_keywords=("宽基","核心"), risk_hint="适合作为组合底座，但仍要控制买入节奏和总仓位。",
+        key_risks="仍承担股票市场系统性风险，创业板、科创50和中小盘宽基波动可能更高。",
+        common_mistake="以为宽基不会大跌，或只根据短期涨幅在不同宽基之间频繁切换。",
+        category_keywords=("沪深300","上证50","中证A500","中证500","中证1000","创业板","科创50","国企","宽基","核心"),
+        risk_hint="适合作为组合底座，但仍要控制买入节奏和总仓位。",
+        sub_categories=("沪深300","中证A500","中证500","中证1000","创业板","科创50"),
     ),
-    "红利/低波": DomainRecommendation(
-        name="红利/低波", match_score=0, role="稳健核心或防守仓位",
-        plain_intro="更关注分红、现金流和相对稳健的公司，少刺激，多纪律。",
-        suitable_for="适合不喜欢大起大落、希望降低组合波动的新手或保守型投资者。",
-        return_source="主要来自股息、企业稳定盈利和低估值修复。",
-        key_risks="红利不等于无风险，可能有行业集中、周期下行和股息下降风险。",
-        common_mistake="把高股息率简单理解成高收益，忽略股价下跌可能抵消分红。",
-        category_keywords=("红利","低波","价值","金融"),
-        risk_hint="当前样本池红利ETF不足，demo会用价值/金融类作为近似候选展示。",
+    "稳健防御型": DomainRecommendation(
+        name="稳健防御型", match_score=0, role="防御仓位",
+        plain_intro="关注权益收息和低波避险，目标是降低组合波动、提高稳定性。",
+        suitable_for="适合希望降低波动、提高组合稳定性，或暂时不想承受太大回撤的投资者。",
+        return_source="权益收息来自分红和低估值修复；低波避险来自债券、货币或黄金的分散效果。",
+        key_risks="红利、银行、公用事业仍是权益资产，会下跌；债券和黄金也会受利率、汇率和商品价格影响。",
+        common_mistake="把稳健防御理解成保本，忽略权益收息与低波避险并不是同一种风险。",
+        category_keywords=("红利","低波","高股息","银行","公用","公用事业","债","货币","黄金","低波避险","权益收息"),
+        risk_hint="适合降低组合波动，但防御不等于无风险。",
+        sub_categories=("权益收息","低波避险"),
     ),
-    "行业主题": DomainRecommendation(
-        name="行业主题", match_score=0, role="卫星仓位",
-        plain_intro="集中投向某个行业或主题，适合表达观点，不适合新手重仓。",
-        suitable_for="适合能承受较大波动、理解行业周期、愿意控制在小比例仓位的投资者。",
-        return_source="主要来自行业景气度上行、政策催化、估值扩张或盈利改善。",
-        key_risks="行业热度高时容易追涨，景气反转时回撤也可能很深。",
-        common_mistake="因为最近涨得多就买入，却没想清楚退出规则和仓位上限。",
-        category_keywords=("行业","主题","成长"),
-        risk_hint="更适合作为小比例卫星仓位，不建议保守投资者作核心仓位。",
+    "成长进攻型": DomainRecommendation(
+        name="成长进攻型", match_score=0, role="卫星进攻仓位",
+        plain_intro="捕捉科技、新能源和医药等产业趋势，弹性更高，波动也更高。",
+        suitable_for="适合愿意承受高波动、追求产业趋势和高成长弹性的投资者。",
+        return_source="主要来自技术进步、产业景气、盈利增长预期、估值扩张和政策支持。",
+        key_risks="估值和情绪波动较大，景气反转时回撤可能很深，不适合新手重仓单一方向。",
+        common_mistake="因为概念热或近期涨幅高就追入，却没有仓位上限和退出纪律。",
+        category_keywords=("半导体","芯片","AI","人工智能","机器人","云计算","信创","新能源","新能源车","光伏","储能","电池","创新药","医疗器械","生物医药","医药","医疗","科技"),
+        risk_hint="适合作为高弹性卫星仓位，需要控制比例和回撤承受力。",
+        sub_categories=("科技成长","新能源成长","医药成长"),
     ),
+    "周期进攻型": DomainRecommendation(
+        name="周期进攻型", match_score=0, role="阶段性机会仓位",
+        plain_intro="关注经济周期、商品周期、消费复苏和地产链变化带来的阶段性机会。",
+        suitable_for="适合愿意把握周期机会、能接受波动并愿意定期复盘的投资者。",
+        return_source="主要来自商品价格、经济复苏、政策变化、供需格局和行业盈利弹性。",
+        key_risks="周期方向反转快，追高后可能承受较大回撤，不适合作为长期唯一核心仓位。",
+        common_mistake="把阶段性景气当成长期趋势，忽略退出纪律和仓位控制。",
+        category_keywords=("有色","煤炭","石油","化工","钢铁","稀土","资源","周期","旅游","酒店","可选消费","地产","建材","家居","养殖","农业"),
+        risk_hint="适合阶段性观察，不适合重仓长期押注。",
+        sub_categories=("资源周期","消费复苏","地产链周期","农业周期"),
+    ),
+    "海外配置型": DomainRecommendation(
+        name="海外配置型", match_score=0, role="分散配置仓位",
+        plain_intro="通过美股、港股或其他海外市场 ETF 分散单一市场风险。",
+        suitable_for="适合希望分散单一市场风险，并能理解汇率、溢价和海外市场波动的投资者。",
+        return_source="主要来自海外市场增长、全球行业龙头表现、汇率变化和区域估值修复。",
+        key_risks="海外 ETF 可能有汇率波动、QDII 溢价、交易时差和区域政策风险。",
+        common_mistake="只看海外指数长期收益，忽略汇率、溢价和不同市场交易制度。",
+        category_keywords=("标普","纳指","纳斯达克","恒生","恒生科技","港股","港股互联网","日经","德国","印度","海外","QDII","美股"),
+        risk_hint="适合分散配置，但要理解汇率和跨市场交易差异。",
+        sub_categories=("美股宽基","港股宽基","海外主题"),
+    ),
+}
+
+SUB_CATEGORY_KEYWORDS: Dict[str, Tuple[str, ...]] = {
+    "沪深300": ("沪深300", "300ETF"),
+    "中证A500": ("中证A500", "A500"),
+    "中证500": ("中证500", "500ETF"),
+    "中证1000": ("中证1000", "1000ETF"),
+    "创业板": ("创业板", "创业"),
+    "科创50": ("科创50", "科创"),
+    "权益收息": ("红利", "红利低波", "高股息", "银行", "公用", "公用事业"),
+    "低波避险": ("债", "国债", "短债", "货币", "黄金"),
+    "科技成长": ("半导体", "芯片", "AI", "人工智能", "机器人", "云计算", "信创", "科技"),
+    "新能源成长": ("新能源", "新能源车", "光伏", "储能", "电池"),
+    "医药成长": ("创新药", "医疗器械", "生物医药", "医药", "医疗"),
+    "资源周期": ("有色", "煤炭", "石油", "化工", "钢铁", "稀土", "资源"),
+    "消费复苏": ("旅游", "酒店", "可选消费", "消费"),
+    "地产链周期": ("地产", "建材", "家居"),
+    "农业周期": ("养殖", "农业"),
+    "美股宽基": ("标普", "标普500", "纳指", "纳斯达克"),
+    "港股宽基": ("恒生指数", "恒生科技", "恒生"),
+    "海外主题": ("港股互联网", "日经", "德国", "印度", "海外", "QDII"),
+}
+
+SUB_CATEGORY_DOMAIN: Dict[str, str] = {
+    sub: domain
+    for domain, item in DOMAIN_LIBRARY.items()
+    for sub in item.sub_categories
 }
 
 
@@ -553,11 +607,39 @@ def parse_inception(value: Any) -> Optional[pd.Timestamp]:
 
 def classify_etf(row: pd.Series) -> str:
     t = f"{row.get('name','')} {row.get('style','')}"
-    if any(k in t for k in ["沪深300","上证50","中证500","国企"]): return "宽基/核心"
-    if any(k in t for k in ["消费","金融"]): return "行业/主题"
-    if "成长" in t: return "成长风格"
-    if "价值" in t: return "价值风格"
+    if any(k in t for k in DOMAIN_LIBRARY["市场均衡型"].category_keywords): return "市场均衡型"
+    if any(k in t for k in DOMAIN_LIBRARY["稳健防御型"].category_keywords): return "稳健防御型"
+    if any(k in t for k in DOMAIN_LIBRARY["成长进攻型"].category_keywords): return "成长进攻型"
+    if any(k in t for k in DOMAIN_LIBRARY["周期进攻型"].category_keywords): return "周期进攻型"
+    if any(k in t for k in DOMAIN_LIBRARY["海外配置型"].category_keywords): return "海外配置型"
+    if "成长" in t: return "成长进攻型"
+    if "价值" in t: return "稳健防御型"
     return "其他"
+
+def infer_etf_bucket(row: pd.Series) -> Tuple[str, str, str]:
+    text = " ".join(str(row.get(col, "")) for col in ["name", "style", "category", "category_level_1", "category_level_2"])
+    for sub, keywords in SUB_CATEGORY_KEYWORDS.items():
+        if any(k in text for k in keywords):
+            domain_name = SUB_CATEGORY_DOMAIN[sub]
+            return domain_name, sub, DOMAIN_LIBRARY[domain_name].role
+    domain_name = classify_etf(row)
+    if domain_name in DOMAIN_LIBRARY:
+        return domain_name, DOMAIN_LIBRARY[domain_name].sub_categories[0], DOMAIN_LIBRARY[domain_name].role
+    return "其他", "未分类", "观察仓位"
+
+def enrich_profile_classification(df: pd.DataFrame) -> pd.DataFrame:
+    out = df.copy()
+    for col in ["category", "category_level_1", "category_level_2", "portfolio_role"]:
+        if col not in out.columns:
+            out[col] = ""
+    inferred = out.apply(infer_etf_bucket, axis=1, result_type="expand")
+    inferred.columns = ["_level_1", "_level_2", "_role"]
+    for col, source in [("category_level_1", "_level_1"), ("category_level_2", "_level_2"), ("portfolio_role", "_role")]:
+        missing = out[col].fillna("").astype(str).str.strip().eq("")
+        out.loc[missing, col] = inferred.loc[missing, source]
+    missing_category = out["category"].fillna("").astype(str).str.strip().eq("") | out["category"].isin(["宽基/核心", "行业/主题", "成长风格", "价值风格"])
+    out.loc[missing_category, "category"] = out.loc[missing_category, "category_level_1"]
+    return out
 
 def load_profile_from_excel() -> pd.DataFrame:
     df = pd.read_excel(EXCEL_PATH).head(SAMPLE_SIZE)
@@ -573,7 +655,7 @@ def load_profile_from_excel() -> pd.DataFrame:
     df["scale_proxy"] = (pd.to_numeric(df["nav"],    errors="coerce")
                        * pd.to_numeric(df["shares"], errors="coerce"))
     df["category"]    = df.apply(classify_etf, axis=1)
-    return df
+    return enrich_profile_classification(df)
 
 def load_or_create_profile(refresh: bool = False) -> pd.DataFrame:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -581,9 +663,7 @@ def load_or_create_profile(refresh: bool = False) -> pd.DataFrame:
         df = pd.read_csv(PROFILE_CACHE)
         if "inception" in df.columns:
             df["inception"] = pd.to_datetime(df["inception"], errors="coerce")
-        if "category" not in df.columns:
-            df["category"] = df.apply(classify_etf, axis=1)
-        return df
+        return enrich_profile_classification(df)
     df = load_profile_from_excel()
     df.to_csv(PROFILE_CACHE, index=False, encoding="utf-8-sig")
     return df
@@ -708,44 +788,75 @@ def infer_risk_level(ans, exp, hor):
     return "高风险"
 
 def recommend_domains(user: UserProfile) -> List[DomainRecommendation]:
-    s = {"宽基核心":50.0,"红利/低波":45.0,"行业主题":30.0}
-    if user.risk_level=="低风险":  s["红利/低波"]+=24;s["宽基核心"]+=18;s["行业主题"]-=20
-    elif user.risk_level=="中风险": s["宽基核心"]+=20;s["红利/低波"]+=10;s["行业主题"]+=4
-    else:                           s["行业主题"]+=24;s["宽基核心"]+=10
-    if user.experience=="我是新手":                  s["宽基核心"]+=14;s["红利/低波"]+=8;s["行业主题"]-=8
-    if user.horizon=="1年以内":                      s["红利/低波"]+=12;s["行业主题"]-=12
-    elif user.horizon=="3年以上":                    s["宽基核心"]+=10;s["行业主题"]+=3
-    if user.goal=="希望稳一点，少一些大起大落":       s["红利/低波"]+=20;s["行业主题"]-=10
-    elif user.goal=="长期配置，慢慢积累":             s["宽基核心"]+=20
-    elif user.goal=="想抓住某些行业机会":             s["行业主题"]+=20
-    if user.preference=="我想先要一个稳一点的底座":   s["宽基核心"]+=16
-    elif user.preference=="我更关注分红和稳健":       s["红利/低波"]+=16
-    elif user.preference=="我想了解行业主题机会":     s["行业主题"]+=16
+    s = {name: 40.0 for name in DOMAIN_LIBRARY}
+    if user.risk_level=="低风险":
+        s["稳健防御型"]+=28; s["市场均衡型"]+=20; s["成长进攻型"]-=18; s["周期进攻型"]-=16
+    elif user.risk_level=="中风险":
+        s["市场均衡型"]+=22; s["稳健防御型"]+=10; s["海外配置型"]+=8; s["成长进攻型"]+=6
+    else:
+        s["成长进攻型"]+=24; s["周期进攻型"]+=20; s["海外配置型"]+=6
+    if user.experience=="我是新手":
+        s["市场均衡型"]+=16; s["稳健防御型"]+=14; s["成长进攻型"]-=8; s["周期进攻型"]-=10
+    if user.horizon=="1年以内":
+        s["稳健防御型"]+=20; s["市场均衡型"]+=8; s["成长进攻型"]-=14; s["周期进攻型"]-=10; s["海外配置型"]-=4
+    elif user.horizon=="1-3年":
+        s["市场均衡型"]+=12; s["稳健防御型"]+=6; s["海外配置型"]+=4
+    elif user.horizon=="3年以上":
+        s["市场均衡型"]+=14; s["成长进攻型"]+=10; s["海外配置型"]+=8
+    if user.goal=="希望稳一点，少一些大起大落":
+        s["稳健防御型"]+=24; s["市场均衡型"]+=10; s["成长进攻型"]-=10; s["周期进攻型"]-=10
+    elif user.goal=="长期配置，慢慢积累":
+        s["市场均衡型"]+=24; s["海外配置型"]+=8
+    elif user.goal=="想抓住某些行业机会":
+        s["成长进攻型"]+=18; s["周期进攻型"]+=18
+    elif user.goal=="捕捉周期和资源品机会":
+        s["周期进攻型"]+=26
+    elif user.goal=="分散资产配置":
+        s["海外配置型"]+=24; s["市场均衡型"]+=8; s["稳健防御型"]+=6
+    if user.preference=="我想先要一个稳一点的底座":
+        s["市场均衡型"]+=16; s["稳健防御型"]+=10
+    elif user.preference=="我更关注分红和稳健":
+        s["稳健防御型"]+=18
+    elif user.preference=="我想了解成长行业机会":
+        s["成长进攻型"]+=18
+    elif user.preference=="我想了解周期复苏机会":
+        s["周期进攻型"]+=18
+    elif user.preference=="我想加入海外市场":
+        s["海外配置型"]+=18
     result = [DomainRecommendation(**{**b.__dict__,"match_score":round(s[n],1)})
               for n,b in DOMAIN_LIBRARY.items()]
     return sorted(result, key=lambda x: x.match_score, reverse=True)
 
 def etf_matches_domain(row, domain):
-    t = f"{row.get('name','')} {row.get('style','')} {row.get('category','')}"
+    t = f"{row.get('name','')} {row.get('style','')} {row.get('category','')} {row.get('category_level_1','')} {row.get('category_level_2','')}"
     return any(k in t for k in domain.category_keywords)
 
-def candidate_score(row, user, domain):
+def etf_matches_sub_category(row: pd.Series, sub_category: str) -> bool:
+    if sub_category == "全部":
+        return True
+    t = f"{row.get('name','')} {row.get('style','')} {row.get('category','')} {row.get('category_level_1','')} {row.get('category_level_2','')}"
+    return any(k in t for k in SUB_CATEGORY_KEYWORDS.get(sub_category, (sub_category,)))
+
+def candidate_score(row, user, domain, sub_category: str = "全部"):
     sc = float(row["quality_score"])
-    if etf_matches_domain(row,domain): sc+=18
+    if etf_matches_domain(row,domain): sc+=16
+    if etf_matches_sub_category(row, sub_category): sc+=10
     if user.risk_level=="低风险":
         if row.get("total_fee",99)<=0.20: sc+=8
         if pd.notna(row.get("max_drawdown")) and row["max_drawdown"]<-0.25: sc-=12
         if pd.notna(row.get("volatility"))   and row["volatility"]>0.25:    sc-=10
-        if "行业" in str(row.get("category","")): sc-=6
-    elif user.risk_level=="高风险" and "行业" in str(row.get("category","")): sc+=5
+        if row.get("category_level_1") in ["成长进攻型", "周期进攻型"]: sc-=6
+    elif user.risk_level=="高风险" and row.get("category_level_1") in ["成长进攻型", "周期进攻型"]: sc+=5
     if user.horizon=="1年以内" and pd.notna(row.get("volatility")) and row["volatility"]>0.25: sc-=8
+    if pd.notna(row.get("one_year_return")): sc += min(max(float(row["one_year_return"]), -0.2), 0.35) * 12
     return round(sc,1)
 
-def rank_candidates(df, user, domain):
+def rank_candidates(df, user, domain, sub_category: str = "全部", limit: int = 5):
     r = df.copy()
-    r["candidate_score"] = r.apply(lambda x: candidate_score(x,user,domain), axis=1)
+    r["candidate_score"] = r.apply(lambda x: candidate_score(x,user,domain,sub_category), axis=1)
     r["domain_match"]    = r.apply(lambda x: etf_matches_domain(x,domain), axis=1)
-    return r.sort_values(["domain_match","candidate_score"],ascending=[False,False]).head(3)
+    r["sub_category_match"] = r.apply(lambda x: etf_matches_sub_category(x,sub_category), axis=1)
+    return r.sort_values(["sub_category_match","domain_match","candidate_score"],ascending=[False,False,False]).head(limit)
 
 def risk_flags(row: pd.Series) -> List[str]:
     f = []
@@ -754,6 +865,12 @@ def risk_flags(row: pd.Series) -> List[str]:
     if row.get("scale_proxy",np.inf)<1e9: f.append("规模偏小，需关注流动性和清盘风险。")
     if pd.notna(row.get("max_drawdown")) and row["max_drawdown"]<-0.25: f.append("近一年最大回撤较大，需确认能否承受。")
     if pd.notna(row.get("volatility"))   and row["volatility"]>0.25:    f.append("近一年波动率较高，不适合保守型核心仓位。")
+    if row.get("category_level_1") == "稳健防御型" and row.get("category_level_2") == "权益收息":
+        f.append("权益收息仍是股票类资产，红利和银行方向也会随市场下跌。")
+    if row.get("category_level_1") == "周期进攻型":
+        f.append("周期方向更适合阶段性观察，需要提前想清楚仓位上限和退出纪律。")
+    if row.get("category_level_1") == "海外配置型":
+        f.append("海外 ETF 还需关注汇率、溢价和跨市场交易时间差异。")
     return f or ["未发现突出单项风险，但仍需控制仓位。"]
 
 def self_check_questions(row, domain=None):
@@ -797,6 +914,8 @@ def stream_ai_analysis(row, user=None, domain=None) -> Generator[str,None,None]:
     ctx: Dict[str,Any] = {
         "etf_name":row.get("name"),"etf_code":row.get("code"),
         "category":row.get("category"),"quality_score":row.get("quality_score"),
+        "category_level_1":row.get("category_level_1"),"category_level_2":row.get("category_level_2"),
+        "portfolio_role":row.get("portfolio_role"),
         "total_fee_pct":row.get("total_fee"),"age_years":row.get("age_years"),
         "max_drawdown":row.get("max_drawdown"),"volatility":row.get("volatility"),
         "one_year_return":row.get("one_year_return"),"scale":row.get("scale_proxy"),
@@ -851,8 +970,11 @@ def make_narrative(user, domain, candidates):
     payload = {
         "user_profile":user.__dict__,
         "domain":{"name":domain.name,"role":domain.role,"intro":domain.plain_intro,
-                  "suitable_for":domain.suitable_for,"key_risks":domain.key_risks},
+                  "suitable_for":domain.suitable_for,"key_risks":domain.key_risks,
+                  "sub_categories":domain.sub_categories},
         "candidates":[{"code":r["code"],"name":r["name"],"quality_score":r["quality_score"],
+                       "category_level_1":r.get("category_level_1"),"category_level_2":r.get("category_level_2"),
+                       "portfolio_role":r.get("portfolio_role"),
                        "fee":r.get("total_fee"),"risk_flags":risk_flags(r)}
                       for _,r in candidates.head(3).iterrows()],
     }
@@ -910,7 +1032,9 @@ def etf_card(row: pd.Series, highlight: bool = False) -> None:
         f'  <div class="etf-meta">'
         f'    <span>{row.get("code","")}</span>'
         f'    <span>·</span>'
-        f'    <span>{row.get("category","")}</span>'
+        f'    <span>{row.get("category_level_1", row.get("category",""))}</span>'
+        f'    <span>·</span>'
+        f'    <span>{row.get("category_level_2","")}</span>'
         f'    {mtag}'
         f'  </div>'
         f'</div>'
@@ -924,6 +1048,7 @@ def etf_card(row: pd.Series, highlight: bool = False) -> None:
         f'{cell("年化波动", fp(vol))}'
         f'{cell("成立年限", f"{age:.1f}年" if not pd.isna(age) else "—")}'
         f'{cell("规模", fm(scl))}'
+        f'{cell("角色", row.get("portfolio_role","观察仓位"))}'
         f'</div></div>',
         unsafe_allow_html=True,
     )
@@ -1032,9 +1157,9 @@ def render_profile_form() -> UserProfile:
         hor  = st.selectbox("这笔钱预计多久不用？", ["1年以内","1-3年","3年以上"])
     with r:
         goal = st.selectbox("你更接近哪种目标？",
-            ["希望稳一点，少一些大起大落","长期配置，慢慢积累","想抓住某些行业机会","还没想清楚"])
+            ["希望稳一点，少一些大起大落","长期配置，慢慢积累","想抓住某些行业机会","捕捉周期和资源品机会","分散资产配置","还没想清楚"])
         pref = st.selectbox("你现在更想先了解什么？",
-            ["我想先要一个稳一点的底座","我更关注分红和稳健","我想了解行业主题机会","我不确定"])
+            ["我想先要一个稳一点的底座","我更关注分红和稳健","我想了解成长行业机会","我想了解周期复苏机会","我想加入海外市场","我不确定"])
         amt  = st.number_input("计划投入金额（元）", min_value=1000.0, value=50000.0, step=1000.0)
 
     rl   = infer_risk_level(risk, exp, hor)
@@ -1051,8 +1176,8 @@ def render_profile_form() -> UserProfile:
 def render_domain_recommendations(user: UserProfile) -> List[DomainRecommendation]:
     domains = recommend_domains(user)
     stitle("适合你的 ETF 方向", "先确定方向，再比较具体产品")
-    cols   = st.columns(3, gap="medium")
-    colors = ["#4f8ef7","#10b981","#f59e0b"]
+    cols   = st.columns(5, gap="small")
+    colors = ["#4f8ef7","#10b981","#f59e0b","#8b5cf6","#14b8a6"]
     for col, d, clr in zip(cols, domains, colors):
         with col:
             st.markdown(
@@ -1084,12 +1209,17 @@ def render_domain_recommendations(user: UserProfile) -> List[DomainRecommendatio
 
 # ── Tab: ETF 对比 ─────────────────────────────────────────────────────────────
 def render_candidates(df, user, domains):
-    stitle("ETF 候选对比", "先选方向，再在同方向内比较规模、费率、回撤")
-    sel    = st.selectbox("选择方向", [d.name for d in domains], label_visibility="collapsed")
+    stitle("ETF 对比", "先选一级方向，再选二级方向，最后比较规模、费率、回撤和行情指标")
+    c1, c2 = st.columns([1, 1], gap="medium")
+    with c1:
+        sel = st.selectbox("一级方向", [d.name for d in domains], help="五大方向会根据你的问卷结果按匹配度排序。")
     domain = next(d for d in domains if d.name==sel)
-    cands  = rank_candidates(df, user, domain)
+    with c2:
+        sub = st.selectbox("二级方向", ["全部", *domain.sub_categories], help="二级方向用于进一步筛选同类 ETF。")
+    cands  = rank_candidates(df, user, domain, sub_category=sub, limit=5)
+    st.caption(f"{domain.role} · {domain.risk_hint}")
     for _, row in cands.iterrows():
-        etf_card(row, highlight=bool(row.get("domain_match")))
+        etf_card(row, highlight=bool(row.get("sub_category_match") or row.get("domain_match")))
     st.markdown("<br>", unsafe_allow_html=True)
     with st.expander("AI 方向解释", expanded=False):
         cb, cn = st.columns([2,5])
@@ -1103,9 +1233,13 @@ def render_candidates(df, user, domains):
             if st.session_state.get("narrative_warning"): st.caption(st.session_state["narrative_warning"])
             st.markdown(st.session_state["narrative_text"])
     with st.expander("完整对比数据"):
-        st.dataframe(cands[["code","name","category","quality_score","candidate_score",
-                              "total_fee","age_years","max_drawdown","volatility"]],
-                     use_container_width=True)
+        cols = ["code","name","category_level_1","category_level_2","portfolio_role",
+                "domain_match","sub_category_match","quality_score","candidate_score",
+                "one_year_return","max_drawdown","volatility","scale_proxy","total_fee","age_years"]
+        compare = cands[[c for c in cols if c in cands.columns]].copy()
+        if "scale_proxy" in compare.columns:
+            compare["scale_proxy"] = compare["scale_proxy"].apply(fm)
+        st.dataframe(compare, use_container_width=True)
 
 
 # ── Tab: 质量评估 ─────────────────────────────────────────────────────────────
@@ -1114,7 +1248,9 @@ def render_quality_detail(df, prices, domains):
     sel    = st.selectbox("选择 ETF", df["code"]+"  "+df["name"], label_visibility="collapsed")
     code   = sel.split("  ")[0]
     row    = df.loc[df["code"]==code].iloc[0]
-    domain = domains[0] if domains else None
+    domain_name = row.get("category_level_1") if row.get("category_level_1") in DOMAIN_LIBRARY else (domains[0].name if domains else None)
+    domain = DOMAIN_LIBRARY.get(domain_name) if domain_name else (domains[0] if domains else None)
+    st.caption(f"{row.get('category_level_1','未分类')} / {row.get('category_level_2','未分类')} · {row.get('portfolio_role','观察仓位')}")
 
     # 4 metrics
     m1,m2,m3,m4 = st.columns(4)
@@ -1182,7 +1318,7 @@ def render_quality_detail(df, prices, domains):
 # ── Tab: 数据 & 术语 ──────────────────────────────────────────────────────────
 def render_universe_and_terms(df):
     stitle("样本池 & 术语", "10 只上证 ETF · 数据来自 Excel + Yahoo Finance 缓存")
-    d2 = df[["code","name","category","style","quality_score","total_fee","age_years","scale_proxy","price_points"]].copy()
+    d2 = df[["code","name","category_level_1","category_level_2","portfolio_role","style","quality_score","total_fee","age_years","scale_proxy","price_points"]].copy()
     d2["scale_proxy"] = d2["scale_proxy"].apply(fm)
     st.dataframe(d2, use_container_width=True)
     st.markdown("<br>", unsafe_allow_html=True)
