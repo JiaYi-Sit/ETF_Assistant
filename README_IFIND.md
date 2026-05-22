@@ -4,6 +4,7 @@
 
 - 投资者偏好问卷
 - ETF 推荐候选
+- ETF 领域推荐与赛道排序
 - 单只 ETF 质量评估
 - 投资前自查问题
 
@@ -70,7 +71,31 @@ data/cache/etf_sample_prices.csv
 
 如果缓存存在，demo 默认优先读取缓存，不重复调用 iFinD。需要刷新时，在页面侧边栏点击“重新拉取 iFinD 行情”。
 
-## 6. 可选：接入 DeepSeek 解释润色
+## 6. 扩充 ETF 样本池
+
+确认当前 PowerShell 能读到 iFinD 环境变量：
+
+```powershell
+[bool]$env:IFIND_USERNAME
+[bool]$env:IFIND_PASSWORD
+```
+
+都返回 `True` 后，运行：
+
+```powershell
+python .\expand_etf_universe.py
+```
+
+脚本会使用内置 ETF 清单作为 profile 样本池，并调用 iFinD 拉取近一年收盘价。生成或覆盖：
+
+```text
+data/cache/etf_universe_expanded.csv
+data/cache/etf_sample_prices.csv
+```
+
+只要扩展样本池存在，Streamlit demo 会优先使用它；如果删除或重命名该文件，则回退到原始 Excel 样本。
+
+## 7. 可选：接入 DeepSeek 解释润色
 
 DeepSeek 只用于把规则和数据结论润色成更易读的中文解释，不参与评分和排序。未设置 API Key 时，demo 会自动使用本地规则模板。
 
@@ -81,7 +106,7 @@ $env:DEEPSEEK_MODEL="deepseek-v4-flash"
 streamlit run .\app.py --browser.gatherUsageStats false
 ```
 
-## 7. 免费版注意事项
+## 8. 免费版注意事项
 
 iFinD 免费版可能限制可用字段、调用频率或数据量。第一版只拉取近 1 年日线行情，并优先使用本地缓存，降低额度消耗。
 
